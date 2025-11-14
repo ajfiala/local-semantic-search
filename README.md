@@ -7,6 +7,9 @@ The small service uses BAAI/bge-small-en-v1.5 for embedding the 10k document tex
 ## setup 
 run 'make docker-up'. The first time you run the semantic-search container it will run the migrations and seed the database with the embeddings from the sample 10k test data. This might take a few minutes depending on your CPU. The API will be available at HTTP port 8000. 
 
+## testing
+Ensure that your postgres container is running & seeded before you run 'make test'. 
+
 ## API Usage
 
 Health check:
