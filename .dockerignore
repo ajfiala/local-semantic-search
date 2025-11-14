@@ -1,0 +1,52 @@
+# Data files - should be volume mounted or seeded at runtime
+sec_filings/
+*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# Model cache directories
+.cache/
+.fastembed_cache/
+.sentence_transformers/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# Development
+.git/
+.gitignore
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Documentation
+README.md
+CLAUDE.md
+*.md
+
+# Scripts not needed in container
+fetch_10k.py
+smart_extract.py
+scripts/
+
+# Test files
+tests/
+pytest.ini

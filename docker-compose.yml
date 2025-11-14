@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: local-semantic-search-postgres
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: semanticdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./dbscripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myuser -d semanticdb"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-network
+
+  python:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: local-semantic-search-python
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app-network
+    environment:
+      POSTGRES_HOST: postgres
+    volumes:
+      - ./sec_filings:/app/sec_filings:ro
+      - ./scripts:/app/scripts:ro
+
+volumes:
+  postgres_data:
+
+networks:
+  app-network:
+    driver: bridge
